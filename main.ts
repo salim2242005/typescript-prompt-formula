@@ -23,6 +23,14 @@ const FORMULA =
   "Proof before shipping: paste the gate output, the files changed, and the test names. If any gate fails, the app is not shipped.\n" +
   "Variants: [QUICK] skip e2e; [STRICT] add 100% branch coverage.";
 
+// The gate in RULES.txt requires 1-1000 characters. Fail loudly instead of
+// writing an invalid entry if the formula ever drifts outside that range.
+if (FORMULA.length < 1 || FORMULA.length > 1000) {
+  throw new Error(
+    `Formula must be 1-1000 characters, got ${FORMULA.length}`,
+  );
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(`${outDir}/entry.txt`, FORMULA, "utf8");
